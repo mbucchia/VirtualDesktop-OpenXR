@@ -187,10 +187,12 @@ namespace virtualdesktop_openxr {
         HandTracker& xrHandTracker = *new HandTracker;
         xrHandTracker.side = createInfo->hand == XR_HAND_LEFT_EXT ? xr::Side::Left : xr::Side::Right;
 
-        // By default, we always want optical hand tracking and we want data simulated from the motion controller iff
-        // Index Controller emulation is enabled. However, the OculusXR plugin does not use the data correctly, so we
-        // also exclude it.
+        // By default, we always want optical hand tracking (or Frame Controller finger tracking) and we want data
+        // simulated from the motion controller iff Index Controller emulation is enabled.
+        // However, the OculusXR plugin does not use the data correctly, so we also exclude it.
         xrHandTracker.useOpticalTracking = true;
+        const bool hasFingerSensing = ovr_GetBool(m_ovrSession, "UseFrameControllers", false);
+        xrHandTracker.useControllerFingerSensing = hasFingerSensing;
         xrHandTracker.useHandJointsSimulation = m_emulateIndexControllers && !m_isOculusXrPlugin;
 
         if (has_XR_EXT_hand_tracking_data_source && dataSource) {
@@ -201,16 +203,20 @@ namespace virtualdesktop_openxr {
                     xrHandTracker.useOpticalTracking = true;
                     break;
                 case XR_HAND_TRACKING_DATA_SOURCE_CONTROLLER_EXT:
+                    xrHandTracker.useControllerFingerSensing = hasFingerSensing;
                     xrHandTracker.useHandJointsSimulation = true;
                     break;
                 }
             }
-        }
 
-        if (!xrHandTracker.useHandJointsSimulation) {
-            OnceLog("Application uses optical hand tracking\n");
-        } else {
-            OnceLog("Application uses emulated hand joints\n");
+            if (xrHandTracker.useOpticalTracking) {
+                OnceLog("Application wants optical hand tracking\n");
+            }
+            if (xrHandTracker.useControllerFingerSensing) {
+                OnceLog("Application wants controller finger sensing\n");
+            } else if (xrHandTracker.useHandJointsSimulation) {
+                OnceLog("Application wants emulated hand joints\n");
+            }
         }
 
         *handTracker = (XrHandTrackerEXT)&xrHandTracker;
@@ -325,7 +331,7 @@ namespace virtualdesktop_openxr {
 
             // Check the hand state.
             bool needHeightAdjustment = ovr_GetTrackingOriginType(m_ovrSession) == ovrTrackingOrigin_FloorLevel;
-            if (m_bodyState && xrHandTracker.useOpticalTracking &&
+            if (m_bodyState && (xrHandTracker.useOpticalTracking || xrHandTracker.useControllerFingerSensing) &&
                 ((xrHandTracker.side == xr::Side::Left && m_cachedBodyState.LeftHandActive) ||
                  (xrHandTracker.side == xr::Side::Right && m_cachedBodyState.RightHandActive))) {
                 joints = xrHandTracker.side == xr::Side::Left ? m_cachedBodyState.LeftHandJointStates

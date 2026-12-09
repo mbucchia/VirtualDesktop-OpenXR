@@ -485,6 +485,7 @@ namespace virtualdesktop_openxr {
         struct HandTracker {
             int side;
             bool useOpticalTracking{true};
+            bool useControllerFingerSensing{true};
             bool useHandJointsSimulation{false};
         };
 
