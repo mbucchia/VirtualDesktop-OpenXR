@@ -1169,8 +1169,7 @@ namespace virtualdesktop_openxr {
             }
 
             if (isPhysicalControllerConnected || isEmulatedControllerConnected) {
-                m_cachedControllerType[side] =
-                    !(controllerTypes & ovrControllerType_Index) ? "touch_controller" : "knuckles";
+                m_cachedControllerType[side] ="touch_controller";
                 m_isControllerActive[side] = true;
 
                 TraceLoggingWrite(
@@ -1649,7 +1648,6 @@ namespace virtualdesktop_openxr {
 
         if (!m_cachedControllerType[side].empty()) {
             // The physical controller type is always Oculus Touch.
-            // TODO: Add support for Index controller.
             preferredInteractionProfile = "/interaction_profiles/oculus/touch_controller";
             m_localizedControllerType[side] = "Touch Controller";
 

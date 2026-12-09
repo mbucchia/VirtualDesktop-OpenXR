@@ -84,8 +84,6 @@ using Microsoft::WRL::ComPtr;
 #include <OVR_CAPI_D3D.h>
 #include <OVR_Math.h>
 
-#include "OVR_Ext.h"
-
 // OpenXR + Windows-specific definitions.
 #define XR_NO_PROTOTYPES
 #define XR_USE_PLATFORM_WIN32
