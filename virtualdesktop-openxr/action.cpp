@@ -1169,8 +1169,9 @@ namespace virtualdesktop_openxr {
             }
 
             if (isPhysicalControllerConnected || isEmulatedControllerConnected) {
-                m_cachedControllerType[side] =
-                    ovr_GetBool(m_ovrSession, "UseFrameControllers", false) ? "frame_controller" : "touch_controller";
+                m_cachedControllerType[side] = ovr_GetInt(m_ovrSession, "HmdModel", 0) == HmdModel_SteamFrame
+                                                   ? "frame_controller"
+                                                   : "touch_controller";
                 m_isControllerActive[side] = true;
 
                 TraceLoggingWrite(
@@ -1397,7 +1398,8 @@ namespace virtualdesktop_openxr {
                         const bool isFrameControllerProfile =
                             m_cachedControllerType[side] == "frame_controller" &&
                             m_currentInteractionProfile[side] ==
-                                stringToPath("/interaction_profiles/valve/frame_controller_valve", false /* validate */);
+                                stringToPath("/interaction_profiles/valve/frame_controller_valve",
+                                             false /* validate */);
                         localizedName += isFrameControllerProfile ? getFrameControllerLocalizedSourceName(path)
                                                                   : getTouchControllerLocalizedSourceName(path);
                     } else {

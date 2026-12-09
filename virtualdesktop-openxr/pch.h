@@ -84,6 +84,8 @@ using Microsoft::WRL::ComPtr;
 #include <OVR_CAPI_D3D.h>
 #include <OVR_Math.h>
 
+enum HmdModel { HmdModel_SteamFrame = 12 };
+
 // OpenXR + Windows-specific definitions.
 #define XR_NO_PROTOTYPES
 #define XR_USE_PLATFORM_WIN32

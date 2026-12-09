@@ -191,7 +191,7 @@ namespace virtualdesktop_openxr {
         // simulated from the motion controller iff Index Controller emulation is enabled.
         // However, the OculusXR plugin does not use the data correctly, so we also exclude it.
         xrHandTracker.useOpticalTracking = true;
-        const bool hasFingerSensing = ovr_GetBool(m_ovrSession, "UseFrameControllers", false);
+        const bool hasFingerSensing = ovr_GetInt(m_ovrSession, "HmdModel", 0) == HmdModel_SteamFrame;
         xrHandTracker.useControllerFingerSensing = hasFingerSensing;
         xrHandTracker.useHandJointsSimulation = m_emulateIndexControllers && !m_isOculusXrPlugin;
 
