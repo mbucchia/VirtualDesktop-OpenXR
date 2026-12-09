@@ -852,36 +852,38 @@ namespace virtualdesktop_openxr {
             source.sourceIndex = ActionSourceIndex::View;
         } else if (path == "/user/hand/left/input/dpad_up/click" || path == "/user/hand/left/input/dpad_up") {
             source.buttonMap = &m_cachedInputState.Buttons;
-            source.buttonType = ovrButton_DPadUp;
+            source.buttonType = ovrButton_Up;
             source.sourceIndex = ActionSourceIndex::DPadUp;
-        } else if (path == "/user/hand/left/input/dpad_up/touch") {
-            source.buttonMap = &m_cachedInputState.Touches;
-            source.buttonType = (ovrButton)ovrTouch_DPadUp;
-            source.sourceIndex = ActionSourceIndex::DPadUpTouch;
         } else if (path == "/user/hand/left/input/dpad_down/click" || path == "/user/hand/left/input/dpad_down") {
             source.buttonMap = &m_cachedInputState.Buttons;
-            source.buttonType = ovrButton_DPadDown;
+            source.buttonType = ovrButton_Down;
             source.sourceIndex = ActionSourceIndex::DPadDown;
-        } else if (path == "/user/hand/left/input/dpad_down/touch") {
-            source.buttonMap = &m_cachedInputState.Touches;
-            source.buttonType = (ovrButton)ovrTouch_DPadDown;
-            source.sourceIndex = ActionSourceIndex::DPadDownTouch;
         } else if (path == "/user/hand/left/input/dpad_left/click" || path == "/user/hand/left/input/dpad_left") {
             source.buttonMap = &m_cachedInputState.Buttons;
-            source.buttonType = ovrButton_DPadLeft;
+            source.buttonType = ovrButton_Left;
             source.sourceIndex = ActionSourceIndex::DPadLeft;
-        } else if (path == "/user/hand/left/input/dpad_left/touch") {
-            source.buttonMap = &m_cachedInputState.Touches;
-            source.buttonType = (ovrButton)ovrTouch_DPadLeft;
-            source.sourceIndex = ActionSourceIndex::DPadLeftTouch;
         } else if (path == "/user/hand/left/input/dpad_right/click" || path == "/user/hand/left/input/dpad_right") {
             source.buttonMap = &m_cachedInputState.Buttons;
-            source.buttonType = ovrButton_DPadRight;
+            source.buttonType = ovrButton_Right;
             source.sourceIndex = ActionSourceIndex::DPadRight;
+#if 0 // Not until Virtual Desktop 1.35.x.
+        } else if (path == "/user/hand/left/input/dpad_up/touch") {
+            source.buttonMap = &m_cachedInputState.Touches;
+            source.buttonType = (ovrButton)ovrTouch_Up;
+            source.sourceIndex = ActionSourceIndex::DPadUpTouch;
+        } else if (path == "/user/hand/left/input/dpad_down/touch") {
+            source.buttonMap = &m_cachedInputState.Touches;
+            source.buttonType = (ovrButton)ovrTouch_Down;
+            source.sourceIndex = ActionSourceIndex::DPadDownTouch;
+        } else if (path == "/user/hand/left/input/dpad_left/touch") {
+            source.buttonMap = &m_cachedInputState.Touches;
+            source.buttonType = (ovrButton)ovrTouch_Left;
+            source.sourceIndex = ActionSourceIndex::DPadLeftTouch;
         } else if (path == "/user/hand/left/input/dpad_right/touch") {
             source.buttonMap = &m_cachedInputState.Touches;
-            source.buttonType = (ovrButton)ovrTouch_DPadRight;
+            source.buttonType = (ovrButton)ovrTouch_Right;
             source.sourceIndex = ActionSourceIndex::DPadRightTouch;
+#endif
         } else if (path == "/user/hand/right/input/system/click" || path == "/user/hand/right/input/system") {
             source.buttonMap = &m_cachedInputState.Buttons;
             source.buttonType = ovrButton_Home;
