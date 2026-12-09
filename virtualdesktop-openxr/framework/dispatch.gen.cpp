@@ -2418,6 +2418,9 @@ namespace RUNTIME_NAMESPACE {
 		else if (extensionName == "XR_EXT_palm_pose") {
 			has_XR_EXT_palm_pose = true;
 		}
+		else if (extensionName == "XR_VALVE_frame_controller_interaction") {
+			has_XR_VALVE_frame_controller_interaction = true;
+		}
 
 	}
 

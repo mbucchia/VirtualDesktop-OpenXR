@@ -412,6 +412,19 @@ namespace virtualdesktop_openxr {
             Aim,
             Palm,
 
+            // Frame controller.
+            View,
+            DPadUp,
+            DPadUpTouch,
+            DPadDown,
+            DPadDownTouch,
+            DPadLeft,
+            DPadLeftTouch,
+            DPadRight,
+            DPadRightTouch,
+            Bumper,
+            BumperTouch,
+
             Count
         };
 
@@ -523,12 +536,17 @@ namespace virtualdesktop_openxr {
         bool mapPathToTouchControllerInputState(const Action& xrAction,
                                                 const std::string& path,
                                                 ActionSource& source) const;
+        bool mapPathToFrameControllerInputState(const Action& xrAction,
+                                                const std::string& path,
+                                                ActionSource& source) const;
         std::string getTouchControllerLocalizedSourceName(const std::string& path) const;
+        std::string getFrameControllerLocalizedSourceName(const std::string& path) const;
         std::string getViveTrackerLocalizedSourceName(const std::string& path) const;
         std::optional<std::string> remapSimpleControllerToTouchController(const std::string& path) const;
         std::optional<std::string> remapMicrosoftMotionControllerToTouchController(const std::string& path) const;
         std::optional<std::string> remapViveControllerToTouchController(const std::string& path) const;
         std::optional<std::string> remapIndexControllerToTouchController(const std::string& path) const;
+        std::optional<std::string> remapFrameControllerToTouchController(const std::string& path) const;
 
         // space.cpp
         XrResult xrLocateSpacesCommon(XrSession session,

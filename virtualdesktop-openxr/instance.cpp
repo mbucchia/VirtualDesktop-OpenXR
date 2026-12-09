@@ -609,6 +609,15 @@ namespace virtualdesktop_openxr {
             {XR_FB_HAND_TRACKING_AIM_EXTENSION_NAME, XR_FB_hand_tracking_aim_SPEC_VERSION});
 #endif
 
+#ifndef XR_VALVE_FRAME_CONTROLLER_INTERACTION_EXTENSION_NAME
+#define XR_VALVE_FRAME_CONTROLLER_INTERACTION_EXTENSION_NAME "XR_VALVE_frame_controller_interaction"
+#endif
+#ifndef XR_VALVE_frame_controller_interaction_SPEC_VERSION
+#define XR_VALVE_frame_controller_interaction_SPEC_VERSION 1
+#endif
+        m_extensionsTable.push_back( // Frame Controller interaction.
+            {XR_VALVE_FRAME_CONTROLLER_INTERACTION_EXTENSION_NAME, XR_VALVE_frame_controller_interaction_SPEC_VERSION});
+
 #ifdef HAS_EYE_TRACKING
         // Bonelab from Rift store has had this bug forever, where for some reason the gaze extension interferes with
         // controller tracking.

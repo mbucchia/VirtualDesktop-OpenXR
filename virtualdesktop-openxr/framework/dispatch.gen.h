@@ -177,6 +177,7 @@ namespace RUNTIME_NAMESPACE {
 		bool has_XR_KHR_maintenance1{false};
 		bool has_XR_EXT_local_floor{false};
 		bool has_XR_EXT_palm_pose{false};
+		bool has_XR_VALVE_frame_controller_interaction{false};
 
 
 	};
