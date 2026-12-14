@@ -703,6 +703,7 @@ namespace virtualdesktop_openxr {
         wil::unique_handle m_bodyStateFile;
         BodyTracking::BodyStateV2* m_bodyState{nullptr};
         bool m_supportsHandTracking{false};
+        bool m_hasControllerFingerSensing{false};
         bool m_supportsFaceTracking{false};
         bool m_supportsBodyTracking{false};
         bool m_supportsFullBodyTracking{false};
