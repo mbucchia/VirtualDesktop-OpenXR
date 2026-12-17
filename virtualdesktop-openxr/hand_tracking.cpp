@@ -199,7 +199,8 @@ namespace virtualdesktop_openxr {
         xrHandTracker.useHandJointsSimulation = m_emulateIndexControllers && !m_isOculusXrPlugin;
 
         if (has_XR_EXT_hand_tracking_data_source && dataSource) {
-            xrHandTracker.useOpticalTracking = xrHandTracker.useHandJointsSimulation = false;
+            xrHandTracker.useOpticalTracking = xrHandTracker.useControllerFingerSensing =
+                xrHandTracker.useHandJointsSimulation = false;
             for (uint32_t i = 0; i < dataSource->requestedDataSourceCount; i++) {
                 switch (dataSource->requestedDataSources[i]) {
                 case XR_HAND_TRACKING_DATA_SOURCE_UNOBSTRUCTED_EXT:
@@ -337,9 +338,13 @@ namespace virtualdesktop_openxr {
             // they must only be given to trackers that accept the controller data source.
             bool needHeightAdjustment = ovr_GetTrackingOriginType(m_ovrSession) == ovrTrackingOrigin_FloorLevel;
             const bool wantsHeadsetJoints = m_hasControllerFingerSensing ? xrHandTracker.useControllerFingerSensing : xrHandTracker.useOpticalTracking;
-            if (m_bodyState && wantsHeadsetJoints &&
-                ((xrHandTracker.side == xr::Side::Left && m_cachedBodyState.LeftHandActive) ||
-                 (xrHandTracker.side == xr::Side::Right && m_cachedBodyState.RightHandActive))) {
+            const bool isHeadsetHandActive =
+                m_bodyState && ((xrHandTracker.side == xr::Side::Left && m_cachedBodyState.LeftHandActive) ||
+                                (xrHandTracker.side == xr::Side::Right && m_cachedBodyState.RightHandActive));
+            // Without controller finger sensing, an active hand from the headset is optically tracked, which means the
+            // hand is not holding the controller: do not simulate joints from the controller in that case.
+            const bool isOpticalHandActive = isHeadsetHandActive && !m_hasControllerFingerSensing;
+            if (wantsHeadsetJoints && isHeadsetHandActive) {
                 joints = xrHandTracker.side == xr::Side::Left ? m_cachedBodyState.LeftHandJointStates
                                                               : m_cachedBodyState.RightHandJointStates;
 
@@ -364,7 +369,7 @@ namespace virtualdesktop_openxr {
                     dataSourceState->dataSource = m_hasControllerFingerSensing ? XR_HAND_TRACKING_DATA_SOURCE_CONTROLLER_EXT : XR_HAND_TRACKING_DATA_SOURCE_UNOBSTRUCTED_EXT;
                 }
 
-            } else if (xrHandTracker.useHandJointsSimulation) {
+            } else if (xrHandTracker.useHandJointsSimulation && !isOpticalHandActive) {
                 XrPosef basePose = Pose::Identity();
                 const auto flags2 = getControllerPose(xrHandTracker.side, locateInfo->time, basePose, nullptr);
 
