@@ -710,7 +710,7 @@ namespace virtualdesktop_openxr {
                         createInfo.usage |= VK_IMAGE_USAGE_TRANSFER_DST_BIT;
                     }
                     if (xrSwapchain.xrDesc.usageFlags & XR_SWAPCHAIN_USAGE_MUTABLE_FORMAT_BIT) {
-                        createInfo.usage |= VK_IMAGE_CREATE_MUTABLE_FORMAT_BIT;
+                        createInfo.flags |= VK_IMAGE_CREATE_MUTABLE_FORMAT_BIT;
                     }
                     createInfo.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
                     CHECK_VKCMD(m_vkDispatch.vkCreateImage(
